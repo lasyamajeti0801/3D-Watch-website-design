@@ -17,7 +17,7 @@ function scanFrames(clipKey) {
     .readdirSync(dir)
     .filter((f) => /\.(webp|jpg|jpeg|png)$/i.test(f))
     .sort(numericSort)
-    .map((f) => `/assets/frames/${clipKey}/${f}`);
+    .map((f) => `./assets/frames/${clipKey}/${f}`);
 }
 
 const manifest = {
@@ -39,22 +39,22 @@ const manifest = {
     },
   },
   images: {
-    k1: '/assets/images/k1.webp',
-    k2: '/assets/images/k2.webp',
-    k3: '/assets/images/k3.webp',
-    k4: '/assets/images/k4.webp',
-    k1Png: '/assets/images/k1.png',
-    k2Png: '/assets/images/k2.png',
-    k3Png: '/assets/images/k3.png',
-    k4Png: '/assets/images/k4.png',
+    k1: './assets/images/k1.webp',
+    k2: './assets/images/k2.webp',
+    k3: './assets/images/k3.webp',
+    k4: './assets/images/k4.webp',
+    k1Png: './assets/images/k1.png',
+    k2Png: './assets/images/k2.png',
+    k3Png: './assets/images/k3.png',
+    k4Png: './assets/images/k4.png',
   },
   videos: {
-    clip1: '/assets/videos/clip1.mp4',
-    clip2: '/assets/videos/clip2.mp4',
-    clip3: '/assets/videos/clip3.mp4',
-    clip1Loop: '/assets/videos/clip1-loop.mp4',
-    clip2Loop: '/assets/videos/clip2-loop.mp4',
-    clip3Loop: '/assets/videos/clip3-loop.mp4',
+    clip1: './assets/videos/clip1.mp4',
+    clip2: './assets/videos/clip2.mp4',
+    clip3: './assets/videos/clip3.mp4',
+    clip1Loop: './assets/videos/clip1-loop.mp4',
+    clip2Loop: './assets/videos/clip2-loop.mp4',
+    clip3Loop: './assets/videos/clip3-loop.mp4',
   },
 };
 
