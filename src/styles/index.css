@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-obsidian: #050505;
+    --color-carbon: #101010;
+    --color-gold: #d4af78;
+    --color-bronze: #a67c52;
+    --color-ivory: #f5f0e8;
+    --color-silver: #9a9894;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html {
+    background-color: #050505;
+    color: #f5f0e8;
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #050505;
+    color: #f5f0e8;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom focus indicator */
+  :focus-visible {
+    outline: 1px solid #d4af78;
+    outline-offset: 3px;
+  }
+}
+
+.font-serif-luxury {
+  font-family: var(--font-serif);
+}
+
+.font-sans-luxury {
+  font-family: var(--font-sans);
+}
+
+/* Subtle luxury film grain overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Edge vignette to melt 16:9 dark watch frames seamlessly into #050505 (used for gallery/craft cards) */
+.watch-edge-vignette {
+  background:
+    radial-gradient(ellipse 84% 80% at 50% 50%, rgba(5, 5, 5, 0) 58%, rgba(5, 5, 5, 0.72) 86%, #050505 100%),
+    linear-gradient(180deg, #050505 0%, rgba(5, 5, 5, 0) 10%, rgba(5, 5, 5, 0) 88%, #050505 100%);
+  pointer-events: none;
+}
+
+/*
+ * Alpha edge feathering for Hero & Timepiece full-bleed watch stages:
+ * Melts outer studio-black margins seamlessly into #050505 without darkening
+ * the rose-gold watch case or dial.
+ */
+.mask-watch-stage {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 16%, #000 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 3.5%, #000 86%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 16%, #000 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 3.5%, #000 86%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Responsive two-column right-aligned stage on desktop & wide/landscape tablet */
+.hero-split-layout {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.hero-watch-stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 4.5rem;
+}
+
+.hero-watch-frame {
+  width: min(132vw, 760px);
+  aspect-ratio: 16 / 9;
+  flex-shrink: 0;
+}
+
+.hero-copy-col {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+}
+
+@media (min-width: 1024px), ((min-width: 768px) and (orientation: landscape)) {
+  .hero-split-layout {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .hero-watch-stage {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 42%;
+    width: auto;
+    padding-top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .hero-watch-frame {
+    width: min(96vh * 1.7778, 120vw);
+    aspect-ratio: 16 / 9;
+    flex-shrink: 0;
+  }
+
+  .hero-copy-col {
+    width: 43%;
+    max-width: 560px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-watch-stage {
+    left: 40%;
+    right: 7%;
+  }
+
+  .hero-watch-frame {
+    width: min(92vh * 1.7778, 108vw);
+  }
+}
+
+/*
+ * Minimal outer feathering for Exploded View (clip3):
+ * Keeps 100% of exploded parts (x: 3.2%..97%, y: 14.6%..84.6%) untouched while
+ * melting top-left ambient light and bottom-right corner into #050505.
+ */
+.mask-exploded-stage {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 7%, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 7%, #000 90%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Metallic gold text shimmer */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #f5f0e8 0%, #d4af78 48%, #a67c52 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hairline border gradient */
+.gold-hairline {
+  border-color: rgba(212, 175, 120, 0.22);
+}
+
+/* Hide scrollbars cleanly where custom scroll containers are used */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom Range Slider for Exploded View */
+input[type='range'].luxury-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].luxury-slider::-webkit-slider-runnable-track {
+  height: 1px;
+  background: rgba(212, 175, 120, 0.32);
+}
+
+input[type='range'].luxury-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -6.5px;
+  border-radius: 9999px;
+  background: #d4af78;
+  border: 2px solid #050505;
+  box-shadow: 0 0 0 1px rgba(212, 175, 120, 0.65);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+input[type='range'].luxury-slider:hover::-webkit-slider-thumb,
+input[type='range'].luxury-slider:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.2);
+  background: #f5f0e8;
+}
+
+input[type='range'].luxury-slider::-moz-range-track {
+  height: 1px;
+  background: rgba(212, 175, 120, 0.32);
+}
+
+input[type='range'].luxury-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #d4af78;
+  border: 2px solid #050505;
+  box-shadow: 0 0 0 1px rgba(212, 175, 120, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
